@@ -5,7 +5,7 @@
  const specs=[['2024','Coupe','Petrol','Los Angeles, CA'],['2023','Coupe','Petrol','New York, NY'],['2022','SUV','Petrol','Miami, FL'],['2024','Saloon','Electric','New York, NY'],['2021','Coupe','Petrol','Los Angeles, CA']];
  cards.forEach((c,i)=>{[c.dataset.year,c.dataset.body,c.dataset.fuel,c.dataset.location]=specs[i]||[]});
  const make=document.querySelector('#make'),price=document.querySelector('#price'),year=document.querySelector('#year'),body=document.querySelector('#bodyType'),fuel=document.querySelector('#fuel'),location=document.querySelectorAll('.search-panel select')[2];
- function filter(){
+ function filter(scroll=true){
   let count=0;for(const c of cards){const y=year.value, min=y?parseInt(y):0;
    const bodyValue=body.selectedIndex?['','Coupe','SUV','Saloon'][body.selectedIndex]:'';
    const fuelValue=fuel.selectedIndex?['','Petrol','Electric','Hybrid'][fuel.selectedIndex]:'';
@@ -15,8 +15,9 @@
    c.hidden=!ok;if(ok)count++;
   }
   document.querySelector('#emptyState').hidden=count>0;
-  document.querySelector('#inventory').scrollIntoView({behavior:'smooth'});
+  if(scroll)document.querySelector('#inventory').scrollIntoView({behavior:'smooth'});
  }
+ [make,price,year,body,fuel,location].forEach(x=>x.addEventListener('change',()=>filter(false)));
  on('#searchButton',(e)=>{e.preventDefault();e.stopImmediatePropagation();filter()});
  cards.forEach((c,i)=>{const b=document.createElement('button');b.className='demo-action';b.textContent=L('Vehicle details','Подробнее');c.querySelector('.card-body').append(b);b.onclick=()=>{
   const name=c.querySelector('h3').textContent, image=c.querySelector('img').src, cost=c.querySelector('.card-title strong').textContent;
