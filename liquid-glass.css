@@ -1,0 +1,45 @@
+
+/* Liquid glass surfaces */
+:root{--glass-tint:120,145,255;--glass-edge:rgba(193,211,255,.3);--glass-base:rgba(24,32,55,.74);--glass-shine:rgba(255,255,255,.10);color-scheme:dark}
+html[data-project="2"]{--glass-tint:199,168,111;--glass-edge:rgba(225,201,156,.32);--glass-base:rgba(37,38,32,.78)}
+html[data-project="3"]{--glass-tint:61,158,153;--glass-edge:rgba(158,220,211,.4);--glass-base:rgba(25,62,61,.78)}
+html[data-project="4"]{--glass-tint:156,210,82;--glass-edge:rgba(188,232,137,.26);--glass-base:rgba(24,39,29,.8)}
+html[data-project="5"]{--glass-tint:255,105,73;--glass-edge:rgba(255,193,162,.4);--glass-base:rgba(83,42,35,.78)}
+.glass-preferences{position:fixed;bottom:18px;left:18px;z-index:1000;display:flex;align-items:center;gap:3px;padding:5px;border:1px solid var(--glass-edge);border-radius:18px;background:var(--glass-base);box-shadow:0 8px 28px #0003,inset 0 1px 0 var(--glass-shine);backdrop-filter:blur(14px);color:#fff;font:600 12px/1 system-ui,sans-serif}
+.glass-preferences button{display:grid;place-items:center;min-width:36px;height:34px;padding:0 8px;border:0;border-radius:12px;background:transparent;color:inherit;font:inherit;cursor:pointer;transition:background .18s,transform .18s}
+.glass-preferences button[aria-pressed="true"]{background:rgba(var(--glass-tint),.26);box-shadow:inset 0 1px 0 var(--glass-shine)}
+.glass-preferences svg{width:19px;height:19px}
+.glass-divider{width:1px;height:19px;background:var(--glass-edge);margin:0 3px}
+:where(button,a,input,select,textarea):focus-visible{outline:2px solid rgb(var(--glass-tint));outline-offset:3px}
+:where(button,a){-webkit-tap-highlight-color:transparent}
+:where(button,a):active{scale:.98}
+:where(.btn,.primary-button,.search-button,.cart-button,.demo-card,.panel,.metric-card,.restaurant-card,.destination-card,.trip-card,.car-card,.dash-panel,.search-panel,.tool-panel,.command-palette .palette-card,.modal,.cart-drawer){border-color:var(--glass-edge);box-shadow:inset 0 1px 0 var(--glass-shine),0 10px 25px rgba(0,0,0,.09)}
+:where(.search-panel,.dash-panel,.tool-panel,.command-palette .palette-card,.panel,.metric-card,.demo-card,.modal,.cart-drawer){background-image:linear-gradient(135deg,rgba(var(--glass-tint),.09),transparent 45%,rgba(255,255,255,.025))}
+:where(.btn,.primary-button,.search-button,.cart-button,.category-card,.car-card,.restaurant-card,.destination-card,.trip-card,.panel,.metric-card){transition:transform .22s cubic-bezier(.2,.7,.2,1),box-shadow .22s,border-color .22s,background-color .22s}
+@media(hover:hover){:where(.category-card,.car-card,.restaurant-card,.destination-card,.trip-card):hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(var(--glass-tint),.15),inset 0 1px 0 var(--glass-shine)}}
+@keyframes glass-arrive{from{opacity:.65;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+:where(.hero-copy,.page-heading,.dash-title){animation:glass-arrive .48s cubic-bezier(.2,.7,.2,1) both}
+html[data-theme="light"]{color-scheme:light;--glass-base:rgba(245,248,255,.92);--glass-edge:rgba(95,115,149,.3);--glass-shine:rgba(255,255,255,.85)}
+html[data-theme="light"] .glass-preferences{color:#263349}
+html[data-theme="dark"] .glass-preferences{color:#fff}
+@media(max-width:700px){.glass-preferences{bottom:74px;left:10px;backdrop-filter:none;padding:4px;border-radius:14px}.glass-preferences button{min-width:34px;height:34px} :where(.category-card,.car-card,.restaurant-card,.destination-card,.trip-card):hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+
+:root{--glass-shine:rgba(255,247,220,.18)}
+html[data-theme="light"]{--ink:#f1eee6;--ink-soft:#e4dfd3;--paper:#292a23;--paper-dim:#53564d;--line:#c8c4b7;--gold:#876632}
+html[data-theme="light"] body{background:var(--ink);color:var(--paper)}
+html[data-theme="light"] :is(.site-header,.inventory-section,.section,.car-card,.mobile-nav,.sell-section){background-color:var(--ink);color:var(--paper)}
+html[data-theme="light"] .hero-section{color:#f4f0e5}
+html[data-theme="light"] .search-panel{background:#faf7ee;color:#272820}
+.hero-tag,.search-panel,.hero-stats{border-color:var(--glass-edge)}
+
+html[data-theme="light"] .search-panel :is(.tab,.field,.mini-field,.advanced-toggle,.reset-inline,.search-button){color:#292a23}
+html[data-theme="light"] .search-panel select{color:#292a23;background:transparent}
+html[data-theme="light"] .search-panel .search-button{background:#292a23;color:#fff}
+html[lang="ru"] .hero-copy h1{font-size:clamp(42px,5.7vw,90px);line-height:1.03}
+
+.search-panel{border-radius:18px 18px 12px 12px;border:1px solid rgba(174,150,104,.35);box-shadow:0 18px 38px #16180f26,inset 0 1px 0 #ffffff35}
+.hero-tag{border:1px solid rgba(225,201,156,.25);border-radius:10px;backdrop-filter:blur(10px)}
+.car-card,.service-card{border-radius:16px;overflow:hidden}
+

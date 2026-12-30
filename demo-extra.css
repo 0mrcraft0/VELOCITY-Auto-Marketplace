@@ -1,0 +1,13 @@
+
+.demo-dialog{width:min(540px,calc(100% - 28px));max-height:85dvh;overflow:auto;border:1px solid var(--glass-edge,#8092a3);border-radius:22px;padding:20px;background:var(--panel-solid,var(--surface,var(--paper,#20252c)));color:var(--text,var(--ink,#eef1f5));box-shadow:0 24px 70px #0005;box-sizing:border-box}
+html[data-theme="dark"] .demo-dialog{background:#20262c;color:#f1f4f7}
+html[data-theme="light"] .demo-dialog{background:#f7f8fa;color:#20252c}
+.demo-dialog::backdrop{background:#10152399;backdrop-filter:blur(5px)}
+.demo-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.demo-dialog-head h2{font-size:22px;margin:0}.demo-dialog-head button{font-size:24px}
+.demo-dialog-body{display:grid;gap:12px;margin-top:16px}.demo-dialog-body label{display:grid;gap:5px;font:inherit;text-transform:none}.demo-dialog-body :is(input,select,textarea){font:inherit;color:inherit;background:transparent;border:1px solid #8796a780;padding:10px;border-radius:9px;width:100%;box-sizing:border-box}.demo-dialog-body button,.demo-tools button,.demo-action{border:1px solid #8796a780;border-radius:9px;padding:8px 12px;background:rgba(130,155,180,.12);color:inherit;cursor:pointer;font:inherit}
+.demo-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.demo-tools select{width:auto;max-width:100%}
+.demo-note{font-size:12px;opacity:.8}.demo-results{display:grid;gap:8px}.demo-results button{text-align:left}.demo-results img{max-width:100%;border-radius:12px}
+.demo-dialog-body pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:30vh;overflow:auto}
+@media(prefers-reduced-motion:reduce){.demo-dialog{scroll-behavior:auto}}
+
+[hidden]{display:none!important}.demo-detail-image{width:100%;max-height:240px;object-fit:cover;border-radius:12px}.search-field input{min-width:0;width:100%;font:inherit;color:inherit;background:transparent;border:0;outline-offset:3px}.qty-controls{display:flex;align-items:center;gap:8px}.qty-controls button{cursor:pointer}.demo-ledger{display:grid;gap:8px}.planner-item{display:flex;justify-content:space-between;align-items:center}
